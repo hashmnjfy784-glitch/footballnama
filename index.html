@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فوتبال‌نما | اخبار فوتبال</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Tahoma,Arial;line-height:1.9}
+header{background:#087b52;padding:22px;text-align:center}
+header h1{margin:0;font-size:30px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:#18263a;padding:12px}
+button{border:0;border-radius:9px;padding:10px 17px;background:#087b52;color:white;font-size:15px;cursor:pointer}
+main{max-width:900px;margin:25px auto;padding:15px}
+h2{color:#41d99b}
+.news{background:#1c2b40;padding:18px;border-radius:13px;margin:15px 0;border-right:4px solid #10b981}
+.news small{color:#aab8ca}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #52647a;background:#26374c;color:white;font-family:inherit}
+textarea{min-height:110px}
+#form{display:none;background:#1c2b40;padding:18px;border-radius:12px}
+footer{text-align:center;background:#18263a;padding:20px;color:#aab8ca}
+</style>
+</head>
+<body>
+<header>
+<h1>⚽ فوتبال‌نما</h1>
+<p>آخرین اخبار دنیای فوتبال</p>
+<div id="date"></div>
+</header>
+<nav>
+<button onclick="showNews('all')">همه اخبار</button>
+<button onclick="showNews('iran')">فوتبال ایران</button>
+<button onclick="showNews('world')">فوتبال جهان</button>
+<button onclick="toggleForm()">➕ افزودن خبر</button>
+</nav>
+<main>
+<h2>📰 تازه‌ترین اخبار</h2>
+<div id="newsList"></div>
+<div id="form">
+<h2>افزودن خبر جدید</h2>
+<input id="title" placeholder="عنوان خبر">
+<select id="category">
+<option value="iran">فوتبال ایران</option>
+<option value="world">فوتبال جهان</option>
+</select>
+<input id="summary" placeholder="خلاصه خبر">
+<textarea id="body" placeholder="متن کامل خبر"></textarea>
+<button onclick="addNews()">انتشار خبر</button>
+</div>
+</main>
+<footer>فوتبال‌نما | رسانه خبری فوتبال</footer>
+<script>
+const news=[
+{title:"رئال مادرید و درخشش در فوتبال اروپا",category:"world",summary:"نگاهی به عملکرد رئال مادرید در رقابت‌های فوتبال.",body:"رئال مادرید یکی از پرافتخارترین باشگاه‌های فوتبال جهان است."},
+{title:"آخرین اخبار فوتبال ایران",category:"iran",summary:"مروری بر اتفاقات فوتبال ایران.",body:"اخبار و رویدادهای فوتبال ایران را در فوتبال‌نما دنبال کنید."}
+];
+function showNews(filter="all"){
+const list=document.getElementById("newsList");
+list.innerHTML="";
+news.filter(n=>filter==="all"||n.category===filter).slice().reverse().forEach(n=>{
+const div=document.createElement("div");
+div.className="news";
+const h=document.createElement("h3");
+h.textContent=n.title;
+const s=document.createElement("small");
+s.textContent=n.category==="iran"?"فوتبال ایران":"فوتبال جهان";
+const p=document.createElement("p");
+p.textContent=n.summary;
+const b=document.createElement("p");
+b.textContent=n.body;
+div.append(h,s,p,b);
+list.appendChild(div);
+});
+}
+function toggleForm(){
+const f=document.getElementById("form");
+f.style.display=f.style.display==="block"?"none":"block";
+}
+function addNews(){
+const title=document.getElementById("title").value.trim();
+const category=document.getElementById("category").value;
+const summary=document.getElementById("summary").value.trim();
+const body=document.getElementById("body").value.trim();
+if(!title||!summary||!body){alert("لطفاً همه قسمت‌ها را پر کن.");return;}
+news.push({title,category,summary,body});
+showNews();
+toggleForm();
+document.getElementById("title").value="";
+document.getElementById("summary").value="";
+document.getElementById("body").value="";
+alert("خبر به فهرست سایت اضافه شد.");
+}
+document.getElementById("date").textContent=
+"تاریخ امروز: "+new Intl.DateTimeFormat("fa-IR",{dateStyle:"full"}).format(new Date());
+showNews();
+</script>
+</body>
+</html>
